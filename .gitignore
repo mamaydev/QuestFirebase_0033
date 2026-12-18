@@ -1,0 +1,29 @@
+# Android Studio dan IntelliJ
+/.idea/
+*.iml
+/captures/
+
+# Cache dan hasil build Gradle, Kotlin, dan Android
+.gradle/
+.kotlin/
+build/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+
+# Konfigurasi lokal dan penandatanganan aplikasi
+local.properties
+google-services.json
+keystore.properties
+signing.properties
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
