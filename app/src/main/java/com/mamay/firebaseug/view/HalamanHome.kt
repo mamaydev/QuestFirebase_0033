@@ -105,7 +105,7 @@ fun HomeBody(
 fun LoadingScreen(modifier: Modifier = Modifier) {
     Image(
         modifier = modifier.size(200.dp),
-        painter = painterResource(android.R.drawable.ic_popup_sync),
+        painter = painterResource(android.R.drawable.ic_menu_rotate),
         contentDescription = stringResource(R.string.loading)
     )
 }
