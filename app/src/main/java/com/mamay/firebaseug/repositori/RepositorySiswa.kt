@@ -42,29 +42,23 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         docRef.set(data).await()
     }
 
+    private suspend fun dokumenSiswa(id: Long) =
+        collection.whereEqualTo("id", id).limit(2).get().await().documents.singleOrNull()
+
     override suspend fun getSatuSiswa(id: Long): Siswa? {
-        return try {
-            val query = collection.whereEqualTo("id", id).get().await()
-            query.documents.firstOrNull()?.let { doc ->
-                Siswa(
-                    id = doc.getLong("id") ?: 0,
-                    nama = doc.getString("nama") ?: "",
-                    alamat = doc.getString("alamat") ?: "",
-                    telpon = doc.getString("telpon") ?: ""
-                )
-            }
-        } catch (e: Exception) {
-            println("Gagal baca data siswa: ${e.message}")
-            null
-        }
+        val doc = dokumenSiswa(id) ?: return null
+        return Siswa(
+            id = id,
+            nama = doc.getString("nama") ?: "",
+            alamat = doc.getString("alamat") ?: "",
+            telpon = doc.getString("telpon") ?: ""
+        )
     }
 
     override suspend fun editSatuSiswa(id: Long, siswa: Siswa) {
-        val docQuery = collection.whereEqualTo("id", id).get().await()
-        val docId = docQuery.documents.firstOrNull()?.id ?: return
-        collection.document(docId).set(
+        val doc = checkNotNull(dokumenSiswa(id))
+        doc.reference.update(
             mapOf(
-                "id" to siswa.id,
                 "nama" to siswa.nama,
                 "alamat" to siswa.alamat,
                 "telpon" to siswa.telpon
@@ -73,8 +67,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
     }
 
     override suspend fun hapusSatuSiswa(id: Long) {
-        val docQuery = collection.whereEqualTo("id", id).get().await()
-        val docId = docQuery.documents.firstOrNull()?.id ?: return
-        collection.document(docId).delete().await()
+        val doc = checkNotNull(dokumenSiswa(id))
+        doc.reference.delete().await()
     }
 }
